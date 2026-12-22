@@ -1,0 +1,9 @@
+# Never commit personal keys, sessions, or local backups
+adbkey
+adbkey.pub
+*.env
+web-session.json
+system-backup-*.bin
+__pycache__/
+*.pyc
+.DS_Store

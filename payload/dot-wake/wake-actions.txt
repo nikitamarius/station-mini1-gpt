@@ -1,0 +1,14 @@
+K0 dot
+K1 dot
+K2 chat
+K3 chat
+K4 vol-down
+K5 vol-up
+K6 chat
+K7 chat
+K8 dot
+K9 vol-down
+K10 vol-up
+K11 vol-down
+K12 vol-up
+K18 vol-set

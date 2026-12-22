@@ -1,0 +1,26 @@
+#!/bin/sh
+# Init script for ChatGPT Voice & OpenAI Dot on Yandex Station Mini 1.
+BOOT_PID=/tmp/station-gpt-boot.pid
+case "${1:-start}" in
+  start)
+    if [ -x /data/opt/alisa-standalone/boot-station.sh ]; then
+        nohup setsid sh /data/opt/alisa-standalone/boot-station.sh >/dev/null 2>&1 </dev/null &
+    fi
+    ;;
+  stop)
+    if [ -r "$BOOT_PID" ]; then
+        bp=$(cat "$BOOT_PID" 2>/dev/null || true)
+        case "$bp" in
+            ''|*[!0-9]*) ;;
+            *)
+                if [ -r "/proc/$bp/cmdline" ] && tr '\000' ' ' < "/proc/$bp/cmdline" 2>/dev/null | grep -Fq "boot-station.sh"; then
+                    kill -TERM "$bp" 2>/dev/null || true
+                fi
+                ;;
+        esac
+        rm -f "$BOOT_PID"
+    fi
+    /data/opt/dot-wake/service.sh stop 2>/dev/null || true
+    /data/opt/alisa-standalone/run.sh stop 2>/dev/null || true
+    ;;
+esac

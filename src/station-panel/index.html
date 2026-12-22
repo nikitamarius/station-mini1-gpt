@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Станция Мини · ChatGPT & Dot</title>
+<style>
+:root, html[data-theme="dark"] {
+  --bg: #09090b;
+  --surface: #18181b;
+  --surface-2: #242429;
+  --btn-sec: #2d2d33;
+  --btn-sec-hover: #36363e;
+  --btn-sm: #27272a;
+  --divider: #27272c;
+  --text: #f4f4f5;
+  --text-sec: #d4d4d8;
+  --muted: #a1a1aa;
+  --cta-bg: #f4f4f5;
+  --cta-fg: #09090b;
+  --cta-hover: #e4e4e7;
+  --ok-bg: #132a1e;
+  --ok-fg: #4ade80;
+  --blue-bg: #16243e;
+  --blue-fg: #60a5fa;
+  --warn-bg: #2e2211;
+  --warn-fg: #fbbf24;
+  --err-bg: #2c191a;
+  --err-fg: #f87171;
+  --err-hover: #3a2022;
+  --track: #2d2d33;
+  --track-fill: #e4e4e7;
+  --knob: #ffffff;
+  --sw-on: #e4e4e7;
+  --sw-off: #2d2d33;
+  --sw-thumb: #18181b;
+  --sw-thumb-off: #71717a;
+}
+html[data-theme="light"] {
+  --bg: #f5f6f7;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --metric-bg: #f7f7f8;
+  --btn-sec: #e4e4e7;
+  --btn-sec-hover: #d8d8dd;
+  --btn-sm: #f4f4f5;
+  --btn-new: #eceef0;
+  --divider: #f0f1f3;
+  --text: #18181b;
+  --text-sec: #3f3f46;
+  --muted: #71717a;
+  --cta-bg: #27272a;
+  --cta-fg: #ffffff;
+  --cta-hover: #18181b;
+  --ok-bg: #e8f7ee;
+  --ok-fg: #15803d;
+  --blue-bg: #ebf3fe;
+  --blue-fg: #1d4ed8;
+  --warn-bg: #fef3c7;
+  --warn-fg: #b45309;
+  --err-bg: #f5efef;
+  --err-fg: #8c3d3b;
+  --err-hover: #ede3e3;
+  --track: #e4e4e7;
+  --track-fill: #3f3f46;
+  --knob: #18181b;
+  --sw-on: #3f3f46;
+  --sw-off: #d4d4d8;
+  --sw-thumb: #ffffff;
+  --sw-thumb-off: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.4;
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.device-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--text);
+}
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.brand p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.top-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.pill.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.pill.blue { background: var(--blue-bg); color: var(--blue-fg); }
+.pill.warn { background: var(--warn-bg); color: var(--warn-fg); }
+.pill.err { background: var(--err-bg); color: var(--err-fg); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--surface-2);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.badge.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.badge.warn { background: var(--warn-bg); color: var(--warn-fg); }
+.badge.err { background: var(--err-bg); color: var(--err-fg); }
+
+.theme-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.theme-btn:hover { color: var(--text); background: var(--btn-sec); }
+
+.err-banner {
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--err-bg);
+  color: var(--err-fg);
+  display: none;
+}
+.err-banner.show { display: block; }
+
+/* Main Grid */
+.grid-top, .grid-bottom {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.grid-bottom { margin-top: 20px; }
+@media (min-width: 760px) {
+  .grid-top, .grid-bottom { grid-template-columns: 1fr 1fr; }
+}
+.left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.card {
+  min-width: 0;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+}
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.card-title.sm { font-size: 16px; }
+.card-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Buttons */
+button {
+  appearance: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.14s ease, opacity 0.14s ease;
+}
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.cta-primary {
+  width: 100%;
+  height: 48px;
+  margin-top: 20px;
+  border-radius: 12px;
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  font-size: 15px;
+  font-weight: 500;
+}
+.cta-primary:hover:not(:disabled) { background: var(--cta-hover); }
+
+.cta-secondary {
+  width: 100%;
+  height: 48px;
+  margin-top: 20px;
+  border-radius: 12px;
+  background: var(--btn-sec);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+}
+.cta-secondary:hover:not(:disabled) { background: var(--btn-sec-hover); }
+
+.cta-danger {
+  width: 100%;
+  height: 48px;
+  margin-top: 20px;
+  border-radius: 12px;
+  background: var(--err-bg);
+  color: var(--err-fg);
+  font-size: 15px;
+  font-weight: 500;
+}
+.cta-danger:hover:not(:disabled) { background: var(--err-hover); }
+
+.btn-new {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--btn-new, var(--btn-sec));
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn-new:hover:not(:disabled) { background: var(--btn-sec-hover); }
+
+.btn-refresh {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--btn-sm);
+  color: var(--text-sec);
+  font-size: 12px;
+  font-weight: 500;
+}
+.btn-refresh:hover:not(:disabled) { background: var(--btn-sec-hover); }
+
+/* Chips */
+.caption {
+  margin-top: 18px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text-sec);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.divider {
+  height: 1px;
+  background: var(--divider);
+  margin: 18px 0 0;
+}
+
+/* Voice selector */
+.voice-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.select-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 42px;
+  padding: 0 34px 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.select-chev {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--muted);
+}
+
+/* Volume card */
+.vol-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.vol-val {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.vol-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vol-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--btn-sm);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+html[data-theme="dark"] .vol-btn { background: var(--btn-sec); }
+.vol-btn:hover:not(:disabled) { background: var(--btn-sec-hover); }
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--track);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--knob);
+  border: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--knob);
+  border: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* System card */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.metric {
+  min-width: 0;
+  min-height: 68px;
+  border-radius: 12px;
+  background: var(--metric-bg, var(--surface-2));
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.metric .k { font-size: 11.5px; color: var(--muted); }
+.metric .v { font-size: 13.5px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+.sys-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+.btn-ring {
+  height: 42px;
+  border-radius: 10px;
+  background: var(--btn-sm);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+html[data-theme="dark"] .btn-ring { background: var(--btn-sec); }
+.btn-ring:hover:not(:disabled) { background: var(--btn-sec-hover); }
+
+.btn-reboot {
+  height: 42px;
+  border-radius: 10px;
+  background: var(--err-bg);
+  color: var(--err-fg);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.btn-reboot:hover:not(:disabled) { background: var(--err-hover); }
+
+/* Behavior card */
+.rows {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+.row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 0;
+  border-top: 1px solid var(--divider);
+}
+.row-item:first-child { border-top: 0; }
+.row-item:last-child { padding-bottom: 0; }
+.row-item > div { min-width: 0; }
+.row-label { font-size: 14px; font-weight: 500; display: block; cursor: pointer; }
+.row-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 1px; height: 1px; position: absolute; }
+.slider {
+  position: absolute; inset: 0;
+  background: var(--sw-off);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+.slider:before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  background: var(--sw-thumb-off);
+  border-radius: 50%;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.switch input:checked + .slider { background: var(--sw-on); }
+.switch input:checked + .slider:before {
+  transform: translateX(20px);
+  background: var(--sw-thumb);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  max-width: calc(100vw - 24px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+@media (max-width: 480px) {
+  .wrap { padding: 16px 12px 44px; }
+  .card { padding: 18px; border-radius: 16px; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="identity">
+      <div class="device-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div class="brand">
+        <h1>Станция Мини</h1>
+        <p id="subInfo">YandexStationMini, …</p>
+      </div>
+    </div>
+    <div class="top-pills">
+      <span id="pillState" class="pill ok">Готова к запуску</span>
+      <span id="pillWake" class="pill blue">Фразы вкл</span>
+      <span id="pillAlice" class="pill warn">Алиса выкл</span>
+      <button id="themeBtn" class="theme-btn" type="button" title="Сменить тему" aria-label="Сменить тему" onclick="toggleTheme()"></button>
+    </div>
+  </header>
+
+  <div id="errBanner" class="err-banner" role="alert"></div>
+
+  <div class="grid-top">
+    <!-- ChatGPT Voice -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">ChatGPT Voice</h2>
+          <p class="card-sub">Голосовой диалог со штатным голосом</p>
+        </div>
+        <span id="badgeChat" class="badge ok">Готов</span>
+      </div>
+      <button id="btnChat" class="cta-primary" type="button" onclick="triggerCall('chat')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span id="btnChatTxt">Запустить ChatGPT Voice</span>
+      </button>
+      <div class="caption">Фразы без «Алисы»</div>
+      <div class="chips">
+        <span class="chip">Чатбот</span>
+        <span class="chip">Окей чат</span>
+        <span class="chip">Привет чат</span>
+        <span class="chip">Привет GPT</span>
+      </div>
+      <div class="divider"></div>
+      <div class="caption">Голос ассистента</div>
+      <div class="voice-row">
+        <div class="select-wrap">
+          <select id="voiceSelect" aria-label="Голос ассистента" onchange="setVoice(this.value)">
+            <option value="ember">Ember — уверенный мужской</option>
+            <option value="cove">Cove — спокойный мужской</option>
+            <option value="breeze">Breeze — мягкий живой</option>
+            <option value="juniper">Juniper — тёплый женский</option>
+            <option value="maple">Maple — дружелюбный женский</option>
+            <option value="vale">Vale — выразительный</option>
+            <option value="fathom">Fathom — глубокий</option>
+            <option value="glimmer">Glimmer — лёгкий</option>
+            <option value="orbit">Orbit — энергичный</option>
+          </select>
+          <svg class="select-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <button id="btnNewChat" class="btn-new" type="button" onclick="newChat()">Новый чат</button>
+      </div>
+    </section>
+
+    <!-- OpenAI Dot -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">OpenAI Dot</h2>
+          <p class="card-sub">Персональный агент с памятью</p>
+        </div>
+        <span id="badgeDot" class="badge ok">Готов</span>
+      </div>
+      <button id="btnDot" class="cta-secondary" type="button" onclick="triggerCall('dot')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+        <span id="btnDotTxt">Позвонить Dot</span>
+      </button>
+      <div class="caption">Фразы без «Алисы»</div>
+      <div class="chips">
+        <span class="chip">Привет Дот</span>
+        <span class="chip">Окей Дот</span>
+        <span class="chip">Позови Дота</span>
+      </div>
+      <div class="divider"></div>
+      <div class="caption">Команды во время разговора</div>
+      <div class="chips">
+        <span class="chip">Стоп</span>
+        <span class="chip">Хватит</span>
+        <span class="chip">Громкость 30%</span>
+        <span class="chip">Потише / погромче</span>
+        <span class="chip">Переключи на чат</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid-bottom">
+    <div class="left-stack">
+      <!-- Volume -->
+      <section class="card">
+        <div class="vol-head">
+          <h2 class="card-title sm">Громкость</h2>
+          <span id="volVal" class="vol-val">35%</span>
+        </div>
+        <div class="vol-row">
+          <button class="vol-btn" type="button" aria-label="Тише" onclick="stepVolume(-10)">−</button>
+          <input id="volSlider" type="range" min="0" max="100" step="1" value="35"
+                 aria-label="Громкость динамика"
+                 onpointerdown="draggingVol=true" onpointerup="draggingVol=false" onpointercancel="draggingVol=false"
+                 oninput="updateVolUI(this.value)"
+                 onchange="setVolume(this.value)">
+          <button class="vol-btn" type="button" aria-label="Громче" onclick="stepVolume(10)">+</button>
+        </div>
+      </section>
+
+      <!-- System -->
+      <section class="card" style="flex:1">
+        <div class="card-head" style="align-items:center">
+          <h2 class="card-title sm">Система</h2>
+          <button class="btn-refresh" type="button" onclick="loadStatus(true)">Обновить</button>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="k">RAM свободно</div><div id="stRam" class="v">—</div></div>
+          <div class="metric"><div class="k">/data свободно</div><div id="stDisk" class="v">—</div></div>
+          <div class="metric"><div class="k">Аптайм</div><div id="stUp" class="v">—</div></div>
+        </div>
+        <div class="sys-actions">
+          <button class="btn-ring" type="button" onclick="testLed()">Тест кольца</button>
+          <button class="btn-reboot" type="button" onclick="rebootSpeaker()">Перезагрузить</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Behavior -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title sm">Поведение</h2>
+      </div>
+      <div class="rows">
+        <div class="row-item">
+          <div>
+            <label class="row-label" for="swMuteAlice">Заглушить штатную Алису</label>
+            <div class="row-desc">Не реагирует на слово «Алиса»</div>
+          </div>
+          <label class="switch">
+            <input id="swMuteAlice" type="checkbox" aria-label="Заглушить штатную Алису" onchange="toggleMuteAlice(this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="row-item">
+          <div>
+            <label class="row-label" for="swWake">Голосовые фразы вызова</label>
+            <div class="row-desc">Офлайн-распознавание на колонке</div>
+          </div>
+          <label class="switch">
+            <input id="swWake" type="checkbox" aria-label="Голосовые фразы вызова" onchange="toggleWake(this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="row-item">
+          <div>
+            <label class="row-label" for="swStop">Команды во время звонка</label>
+            <div class="row-desc">«Стоп», громкость и переключение</div>
+          </div>
+          <label class="switch">
+            <input id="swStop" type="checkbox" aria-label="Команды во время звонка" onchange="toggleStop(this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="row-item">
+          <div>
+            <label class="row-label" for="swSounds">Звуки отклика</label>
+            <div class="row-desc">Активация, громкость и завершение</div>
+          </div>
+          <label class="switch">
+            <input id="swSounds" type="checkbox" aria-label="Звуки отклика" onchange="toggleSounds('sounds', this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="row-item">
+          <div>
+            <label class="row-label" for="swGreet">Приветствие ChatGPT</label>
+            <div class="row-desc">Здоровается сразу после подключения</div>
+          </div>
+          <label class="switch">
+            <input id="swGreet" type="checkbox" aria-label="Приветствие ChatGPT" onchange="toggleSounds('greetings', this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+let curPhase = 'idle';
+let curMode = 'chat';
+let callInFlight = false;
+let draggingVol = false;
+let lastConfirmed = { volume: 35, voice: 'ember', mute_alice: true, wake_running: false, stop_enabled: false, sounds_enabled: true, greetings_enabled: true };
+let statusSeq = 0;
+let statusAbort = null;
+
+const ICON_SUN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+const ICON_MOON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeBtn').innerHTML = t === 'dark' ? ICON_SUN : ICON_MOON;
+  try { localStorage.setItem('station_theme', t); } catch (_) {}
+  updateVolUI(document.getElementById('volSlider').value);
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+}
+try {
+  const saved = localStorage.getItem('station_theme');
+  applyTheme(saved === 'light' ? 'light' : 'dark');
+} catch (_) {
+  applyTheme('dark');
+}
+
+function updateVolUI(val) {
+  const n = Math.max(0, Math.min(100, Number(val) || 0));
+  const sl = document.getElementById('volSlider');
+  sl.value = n;
+  sl.style.background = `linear-gradient(90deg, var(--track-fill) ${n}%, var(--track) ${n}%)`;
+  document.getElementById('volVal').textContent = n + '%';
+}
+updateVolUI(35);
+
+function stepVolume(delta) {
+  const cur = Number(document.getElementById('volSlider').value) || 0;
+  const nxt = Math.max(0, Math.min(100, cur + delta));
+  updateVolUI(nxt);
+  setVolume(nxt);
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function showBanner(msg) {
+  const el = document.getElementById('errBanner');
+  if (!msg) { el.textContent = ''; el.classList.remove('show'); return; }
+  el.textContent = msg;
+  el.classList.add('show');
+}
+
+async function api(path, opts = {}, timeoutMs = 15000) {
+  const ctrl = new AbortController();
+  const externalSignal = opts.signal;
+  if (externalSignal) {
+    if (externalSignal.aborted) ctrl.abort();
+    else externalSignal.addEventListener('abort', () => ctrl.abort(), { once: true });
+  }
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(path, { ...opts, signal: ctrl.signal });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function setPill(id, cls, text) {
+  const el = document.getElementById(id);
+  el.className = 'pill ' + (cls || '');
+  el.textContent = text;
+}
+function setBadge(id, cls, text) {
+  const el = document.getElementById(id);
+  el.className = 'badge ' + (cls || '');
+  el.textContent = text;
+}
+
+function setCallButtonsDisabled(disabled) {
+  document.getElementById('btnChat').disabled = disabled;
+  document.getElementById('btnDot').disabled = disabled;
+  document.getElementById('btnNewChat').disabled = disabled;
+}
+
+function formatCallError(code) {
+  if (!code) return '';
+  if (code === 'dot_attach_409') return 'OpenAI Dot: конфликт сессии (409) — повторите через пару секунд.';
+  if (code === 'https_transport_42') return '';
+  return 'Последняя ошибка звонка: ' + code;
+}
+
+async function loadStatus(userTriggered = false) {
+  const seq = ++statusSeq;
+  if (statusAbort) { try { statusAbort.abort(); } catch (_) {} }
+  statusAbort = new AbortController();
+  let s;
+  try {
+    s = await api('/api/status', { signal: statusAbort.signal }, 6000);
+  } catch (e) {
+    if (e && e.name === 'AbortError' && seq !== statusSeq) return;
+    setPill('pillState', 'err', 'Нет связи');
+    setBadge('badgeChat', 'err', 'Офлайн');
+    setBadge('badgeDot', 'err', 'Офлайн');
+    showBanner('Нет связи с панелью колонки: ' + (e && e.message ? e.message : 'таймаут'));
+    if (userTriggered) toast('Ошибка обновления');
+    return;
+  }
+  if (seq !== statusSeq) return;
+
+  document.getElementById('subInfo').textContent = `${s.hostname || 'YNDX-0004'}, ${s.ip || '—'}`;
+  document.getElementById('stRam').textContent = `${s.ram_avail_mb} / ${s.ram_total_mb} МБ`;
+  document.getElementById('stDisk').textContent = `${s.disk_avail} (${s.disk_pct})`;
+  document.getElementById('stUp').textContent = s.uptime || '—';
+
+  if (typeof s.volume === 'number') {
+    lastConfirmed.volume = s.volume;
+    if (!draggingVol) updateVolUI(s.volume);
+  }
+  if (s.voice) {
+    lastConfirmed.voice = s.voice;
+    if (document.activeElement !== document.getElementById('voiceSelect')) {
+      document.getElementById('voiceSelect').value = s.voice;
+    }
+  }
+
+  curPhase = s.phase || 'idle';
+  curMode = s.active_mode || 'chat';
+  const busy = (curPhase === 'active' || curPhase === 'connecting');
+  const ready = !!s.agent_connected;
+
+  showBanner(formatCallError(s.last_error));
+
+  if (busy) {
+    const label = curMode === 'dot' ? 'Dot' : 'ChatGPT';
+    setPill('pillState', curPhase === 'active' ? 'ok' : 'warn', curPhase === 'active' ? `${label}: в звонке` : `${label}: дозвон…`);
+  } else {
+    setPill('pillState', ready ? 'ok' : 'err', ready ? 'Готова к запуску' : 'Не готова');
+  }
+
+  const btnChat = document.getElementById('btnChat');
+  const btnDot = document.getElementById('btnDot');
+  const btnChatTxt = document.getElementById('btnChatTxt');
+  const btnDotTxt = document.getElementById('btnDotTxt');
+  if (!ready && !busy) {
+    setBadge('badgeChat', 'err', 'Не готов');
+    setBadge('badgeDot', 'err', 'Не готов');
+    btnChat.className = 'cta-primary'; btnChatTxt.textContent = 'Запустить ChatGPT Voice';
+    btnDot.className = 'cta-secondary'; btnDotTxt.textContent = 'Позвонить Dot';
+  } else if (busy && curMode === 'chat') {
+    setBadge('badgeChat', curPhase === 'active' ? 'ok' : 'warn', curPhase === 'active' ? 'В звонке' : 'Дозвон…');
+    setBadge('badgeDot', '', 'Ожидание');
+    btnChat.className = 'cta-danger'; btnChatTxt.textContent = 'Завершить ChatGPT Voice';
+    btnDot.className = 'cta-secondary'; btnDotTxt.textContent = 'Позвонить Dot';
+  } else if (busy && curMode === 'dot') {
+    setBadge('badgeDot', curPhase === 'active' ? 'ok' : 'warn', curPhase === 'active' ? 'В звонке' : 'Дозвон…');
+    setBadge('badgeChat', '', 'Ожидание');
+    btnDot.className = 'cta-danger'; btnDotTxt.textContent = 'Положить трубку';
+    btnChat.className = 'cta-primary'; btnChatTxt.textContent = 'Запустить ChatGPT Voice';
+  } else {
+    setBadge('badgeChat', 'ok', 'Готов');
+    setBadge('badgeDot', 'ok', 'Готов');
+    btnChat.className = 'cta-primary'; btnChatTxt.textContent = 'Запустить ChatGPT Voice';
+    btnDot.className = 'cta-secondary'; btnDotTxt.textContent = 'Позвонить Dot';
+  }
+
+  const wakeLabel = s.wake_running ? (s.wake_socket_ready || busy ? 'Фразы вкл' : 'Загрузка…') : 'Фразы выкл';
+  setPill('pillWake', s.wake_running ? (s.wake_socket_ready || busy ? 'blue' : 'warn') : 'warn', wakeLabel);
+  setPill('pillAlice', s.mute_alice ? 'warn' : 'ok', s.mute_alice ? 'Алиса выкл' : 'Алиса вкл');
+
+  lastConfirmed.mute_alice = !!s.mute_alice;
+  lastConfirmed.wake_running = !!s.wake_running;
+  lastConfirmed.stop_enabled = !!s.stop_enabled;
+  lastConfirmed.sounds_enabled = s.sounds_enabled !== false;
+  lastConfirmed.greetings_enabled = s.greetings_enabled !== false;
+  document.getElementById('swMuteAlice').checked = lastConfirmed.mute_alice;
+  document.getElementById('swWake').checked = lastConfirmed.wake_running;
+  document.getElementById('swStop').checked = lastConfirmed.stop_enabled;
+  document.getElementById('swSounds').checked = lastConfirmed.sounds_enabled;
+  document.getElementById('swGreet').checked = lastConfirmed.greetings_enabled;
+  if (!callInFlight) setCallButtonsDisabled(false);
+}
+
+async function triggerCall(target) {
+  if (callInFlight) return;
+  callInFlight = true;
+  setCallButtonsDisabled(true);
+  const busy = (curPhase === 'active' || curPhase === 'connecting');
+  try {
+    if (busy && curMode === target) {
+      await api('/api/call/close', { method: 'POST' }, 16000);
+      toast('Завершаю разговор…');
+    } else {
+      if (busy) await api('/api/call/close', { method: 'POST' }, 16000);
+      await api('/api/call/' + target, { method: 'POST' }, 18000);
+      toast(target === 'dot' ? 'Звоню в OpenAI Dot…' : 'Запускаю ChatGPT Voice…');
+    }
+    await new Promise(r => setTimeout(r, 700));
+    await loadStatus(false);
+  } catch (e) {
+    toast('Ошибка: ' + e.message);
+    await loadStatus(false);
+  } finally {
+    callInFlight = false;
+    setCallButtonsDisabled(false);
+  }
+}
+
+async function newChat() {
+  if (callInFlight) return;
+  callInFlight = true;
+  setCallButtonsDisabled(true);
+  try {
+    await api('/api/call/new-chat', { method: 'POST' }, 18000);
+    toast('Открываю новый чат…');
+    await new Promise(r => setTimeout(r, 700));
+    await loadStatus(false);
+  } catch (e) {
+    toast('Ошибка: ' + e.message);
+    await loadStatus(false);
+  } finally {
+    callInFlight = false;
+    setCallButtonsDisabled(false);
+  }
+}
+
+async function setVoice(v) {
+  const prev = lastConfirmed.voice;
+  try {
+    await api('/api/voice', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ voice: v }) }, 10000);
+    lastConfirmed.voice = v;
+    toast('Голос: ' + v);
+  } catch (e) {
+    document.getElementById('voiceSelect').value = prev;
+    toast('Ошибка: ' + e.message);
+  }
+}
+
+async function toggleMuteAlice(on) {
+  try {
+    await api('/api/mute-alice', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ enabled: on }) }, 8000);
+    lastConfirmed.mute_alice = on;
+    toast(on ? 'Алиса выключена' : 'Алиса включена');
+    setTimeout(() => loadStatus(false), 400);
+  } catch (e) {
+    document.getElementById('swMuteAlice').checked = lastConfirmed.mute_alice;
+    toast('Ошибка: ' + e.message);
+  }
+}
+
+async function toggleWake(on) {
+  const sw = document.getElementById('swWake');
+  sw.disabled = true;
+  try {
+    await api('/api/wake', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ enabled: on }) }, 15000);
+    lastConfirmed.wake_running = on;
+    toast(on ? 'Фразы включены' : 'Фразы выключены');
+    setTimeout(() => loadStatus(false), 1000);
+  } catch (e) {
+    sw.checked = lastConfirmed.wake_running;
+    toast('Ошибка: ' + e.message);
+  } finally {
+    sw.disabled = false;
+  }
+}
+
+async function toggleStop(on) {
+  const sw = document.getElementById('swStop');
+  sw.disabled = true;
+  try {
+    await api('/api/stop-detector', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ enabled: on }) }, 95000);
+    lastConfirmed.stop_enabled = on;
+    toast(on ? 'Команды в звонке включены' : 'Команды в звонке выключены');
+    setTimeout(() => loadStatus(false), 1200);
+  } catch (e) {
+    sw.checked = lastConfirmed.stop_enabled;
+    toast('Ошибка: ' + e.message);
+  } finally {
+    sw.disabled = false;
+  }
+}
+
+async function toggleSounds(kind, on) {
+  const sw = document.getElementById(kind === 'sounds' ? 'swSounds' : 'swGreet');
+  const key = kind === 'sounds' ? 'sounds_enabled' : 'greetings_enabled';
+  const payload = kind === 'sounds' ? { sounds: on } : { greetings: on };
+  try {
+    await api('/api/sounds', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload) }, 8000);
+    lastConfirmed[key] = on;
+    toast(kind === 'sounds'
+      ? (on ? 'Звуки отклика включены' : 'Звуки отклика выключены')
+      : (on ? 'Приветствие включено' : 'Приветствие выключено'));
+  } catch (e) {
+    sw.checked = lastConfirmed[key];
+    toast('Ошибка: ' + e.message);
+  }
+}
+
+async function setVolume(val) {
+  const prev = lastConfirmed.volume;
+  const num = Number(val);
+  try {
+    await api('/api/volume', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ level: num }) }, 8000);
+    lastConfirmed.volume = num;
+    toast('Громкость ' + num + '%');
+  } catch (e) {
+    updateVolUI(prev);
+    toast('Ошибка: ' + e.message);
+  }
+}
+
+async function testLed() {
+  try {
+    await api('/api/led-test', { method: 'POST' }, 6000);
+    toast('Тест кольца (2 сек)…');
+  } catch (e) { toast('Ошибка: ' + e.message); }
+}
+
+async function rebootSpeaker() {
+  if (!confirm('Перезагрузить колонку?')) return;
+  try {
+    await api('/api/reboot', { method: 'POST' }, 8000);
+    toast('Перезагрузка…');
+  } catch (e) { toast('Ошибка: ' + e.message); }
+}
+
+async function pollLoop() {
+  await loadStatus(false);
+  setTimeout(pollLoop, 3000);
+}
+pollLoop();
+</script>
+</body>
+</html>
