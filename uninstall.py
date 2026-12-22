@@ -9,7 +9,7 @@ from install import AdbClient, find_adb, find_adb_key
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Удаление ChatGPT Voice + Dot с Яндекс Станции Мини 1")
+    ap = argparse.ArgumentParser(description="Удаление ChatGPT Voice + Dot со Станции Мини 1")
     ap.add_argument("--adb-key", help="Путь к приватному ADB-ключу (adbkey)")
     ap.add_argument("--serial", help="USB серийный номер колонки")
     args = ap.parse_args()

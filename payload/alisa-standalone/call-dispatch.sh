@@ -1,5 +1,5 @@
 #!/bin/sh
-# Serialized call/mode/volume dispatcher for Yandex Station Mini 1.
+# Serialized call/mode/volume dispatcher for Station Mini 1.
 # Fixes P1-05 (call/handoff races), P1-06 (LED PID/starttime arbitration),
 # P2-01 (monotonic volume + Go/shell rounding parity), and P2-02 (ALSA verification).
 set -eu

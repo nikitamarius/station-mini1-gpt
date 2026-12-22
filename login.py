@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-platform ChatGPT + optional OpenAI Dot sign-in tool for Yandex Station Mini 1.
+"""Cross-platform ChatGPT + optional OpenAI Dot sign-in tool for Station Mini 1.
 
 Works on Windows (Chrome/Edge/Brave), macOS (Chrome/Brave/Edge), and Linux (Chromium/Chrome/Brave).
 Uses pure Python stdlib (zero external packages). Never prints or logs tokens or cookies.
@@ -189,7 +189,7 @@ class SimpleCDP:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Вход в ChatGPT (и опционально OpenAI Dot) для Яндекс Станции Мини 1")
+    ap = argparse.ArgumentParser(description="Вход в ChatGPT (и опционально OpenAI Dot) для Станции Мини 1")
     ap.add_argument("--adb-key", help="Путь к приватному ADB-ключу (adbkey)")
     ap.add_argument("--serial", help="USB серийный номер колонки")
     ap.add_argument("--browser", help="Путь к Chrome / Edge / Brave")

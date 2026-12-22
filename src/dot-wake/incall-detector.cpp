@@ -1,4 +1,4 @@
-// Hybrid In-call local voice command controller for Yandex Station Mini 1.
+// Hybrid In-call local voice command controller for Station Mini 1.
 // Runs in place of dot-stop-detector (receives 16kHz s16le PCM on stdin from
 // alisa-standalone during BOTH ChatGPT Voice and OpenAI Dot calls).
 //

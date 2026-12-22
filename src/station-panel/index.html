@@ -617,7 +617,7 @@ html[data-theme="dark"] .btn-ring { background: var(--btn-sec); }
       </div>
       <div class="brand">
         <h1>Станция Мини</h1>
-        <p id="subInfo">YandexStationMini, …</p>
+        <p id="subInfo">Station Mini, …</p>
       </div>
     </div>
     <div class="top-pills">
@@ -708,23 +708,23 @@ html[data-theme="dark"] .btn-ring { background: var(--btn-sec); }
     <section class="card">
       <div class="card-head">
         <div>
-          <h2 class="card-title sm">VPN для ChatGPT</h2>
-          <p class="card-sub">Опционально, если нет VPN на роутере — поддерживает VLESS, Hysteria2, Trojan, SS, SOCKS5 и подписки https://</p>
+          <h2 class="card-title sm">Прокси для ChatGPT</h2>
+          <p class="card-sub">Опционально — поддерживает SOCKS5, HTTP, VLESS, Hysteria2, Trojan, SS и ссылки https://</p>
         </div>
         <span id="badgeVpn" class="badge">Выключен</span>
       </div>
       <div class="vpn-row">
         <input id="vpnLink" class="vpn-input" type="text" autocomplete="off" spellcheck="false"
                placeholder="Вставьте vless://, hy2://, trojan://, ss:// или ссылку-подписку https://…"
-               aria-label="VPN-ссылка"
+               aria-label="Ссылка прокси"
                onkeydown="if(event.key==='Enter')saveVPN()">
         <button id="btnVpnSave" class="vpn-btn-on" type="button" onclick="saveVPN()">Сохранить и включить</button>
       </div>
       <div class="vpn-meta">
-        <span id="vpnInfo">VPN не настроен — колонка выходит в сеть напрямую (или через роутер).</span>
+        <span id="vpnInfo">Прокси не настроен — колонка выходит в сеть напрямую.</span>
         <div class="vpn-actions">
           <button id="btnVpnTest" class="btn-refresh" type="button" onclick="testVPN()">Проверить ChatGPT</button>
-          <button id="btnVpnOff" class="btn-refresh" type="button" style="display:none;background:var(--err-bg);color:var(--err-fg)" onclick="disableVPN()">Выключить VPN</button>
+          <button id="btnVpnOff" class="btn-refresh" type="button" style="display:none;background:var(--err-bg);color:var(--err-fg)" onclick="disableVPN()">Выключить</button>
         </div>
       </div>
     </section>
@@ -1039,7 +1039,7 @@ function renderVPN(v) {
     setBadge('badgeVpn', '', 'Выключен');
     info.textContent = v.host
       ? `Сохранён ${v.protocol || 'VPN'} (${v.host}), сейчас выключен.`
-      : 'VPN не настроен — колонка выходит в сеть напрямую (или через роутер).';
+      : 'Прокси не настроен — колонка выходит в сеть напрямую.';
     offBtn.style.display = 'none';
   }
 }
@@ -1060,13 +1060,13 @@ async function saveVPN() {
     inp.value = '';
     if (res.vpn) renderVPN(res.vpn);
     if (res.reachable) {
-      toast(`VPN включён! ChatGPT доступен (${res.latency_ms} мс${res.loc ? ', ' + res.loc : ''})`);
+      toast(`Прокси включён! ChatGPT доступен (${res.latency_ms} мс${res.loc ? ', ' + res.loc : ''})`);
     } else {
-      toast('VPN включён, но ChatGPT не ответил: ' + (res.loc || 'проверьте ключ'));
+      toast('Прокси включён, но ChatGPT не ответил: ' + (res.loc || 'проверьте настройки'));
     }
     setTimeout(() => loadStatus(false), 800);
   } catch (e) {
-    toast('VPN: ' + e.message);
+    toast('Прокси: ' + e.message);
   } finally {
     btn.disabled = false;
     btn.textContent = 'Сохранить и включить';
@@ -1079,7 +1079,7 @@ async function disableVPN() {
   try {
     const res = await api('/api/vpn/disable', { method: 'POST' }, 80000);
     if (res.vpn) renderVPN(res.vpn);
-    toast('VPN выключен');
+    toast('Прокси выключен');
     setTimeout(() => loadStatus(false), 800);
   } catch (e) {
     toast('Ошибка: ' + e.message);
@@ -1097,7 +1097,7 @@ async function testVPN() {
     if (res.ok) {
       toast(`ChatGPT доступен (${res.latency_ms} мс${res.loc ? ', ' + res.loc : ''})`);
     } else {
-      toast('ChatGPT недоступен: ' + (res.loc || 'нужен VPN'));
+      toast('ChatGPT недоступен: ' + (res.loc || 'проверьте сеть или прокси'));
     }
   } catch (e) {
     toast('Ошибка проверки: ' + e.message);

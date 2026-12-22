@@ -35,7 +35,7 @@ inline WakeMuteHandle wake_mute_open_handle() {
     }
     close(fd);
   }
-  /* Yandex Station Mini 1 (YNDX-0004) has no physical gpio-keys-filter switch;
+  /* Station Mini 1 (YNDX-0004) has no physical gpio-keys-filter switch;
    * report has_hw_switch=false instead of masking errors via /dev/null. */
   return h;
 }

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Init script for ChatGPT Voice & OpenAI Dot on Yandex Station Mini 1.
+# Init script for ChatGPT Voice & OpenAI Dot on Station Mini 1.
 BOOT_PID=/tmp/station-gpt-boot.pid
 case "${1:-start}" in
   start)

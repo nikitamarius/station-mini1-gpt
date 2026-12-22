@@ -1,4 +1,4 @@
-// Fast 2-thread RMS-VAD Russian ASR wake listener for Yandex Station Mini 1.
+// Fast 2-thread RMS-VAD Russian ASR wake listener for Station Mini 1.
 // Uses greedy_search OnlineRecognizer on the bundled Vosk Zipformer2 model with
 // token-based Russian phrase matching (dot/ru_match.h), stale socket recovery,
 // bounded logs, datagram truncation checks, and optional offline PCM dry-run.

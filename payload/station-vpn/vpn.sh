@@ -1,5 +1,5 @@
 #!/bin/sh
-# Scoped VPN runner (sing-box + fwmark 0xa150) for Yandex Station Mini 1.
+# Scoped proxy tunnel runner (sing-box + fwmark 0xa150) for Station Mini 1.
 # Routes ONLY alisa-standalone traffic through VPN; never touches LAN or stock services.
 set -eu
 BASE=/data/opt/station-vpn

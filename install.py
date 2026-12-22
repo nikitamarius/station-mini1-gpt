@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-platform installer for ChatGPT Voice + OpenAI Dot on Yandex Station Mini 1 (YNDX-0004).
+"""Cross-platform installer for ChatGPT Voice + OpenAI Dot on Station Mini 1 (YNDX-0004).
 
 Works on Windows, macOS, and Linux with Python 3.9+ (pure stdlib, no pip dependencies).
 Never touches personal secrets or stock firmware backups.
@@ -180,7 +180,7 @@ def build_profiles(launch_raw: str, quasar_raw: str) -> tuple[bytes, bytes]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Установка ChatGPT Voice + OpenAI Dot на Яндекс Станцию Мини 1")
+    ap = argparse.ArgumentParser(description="Установка ChatGPT Voice + OpenAI Dot на Станцию Мини 1")
     ap.add_argument("--adb-key", help="Путь к приватному ADB-ключу (adbkey)")
     ap.add_argument("--serial", help="USB серийный номер колонки")
     ap.add_argument("--skip-login", action="store_true", help="Не запускать вход в ChatGPT после установки")
@@ -198,9 +198,9 @@ def main() -> None:
     compat = client.shell("tr '\\000' '\\n' < /proc/device-tree/compatible 2>/dev/null || true")
     qcfg_raw = client.shell("cat /system/vendor/quasar/quasar.cfg")
     if "amlogic" not in compat or '"yandexmini"' not in qcfg_raw:
-        raise SystemExit("ERROR: Это не Яндекс Станция Мини 1 (YNDX-0004). Установка остановлена для безопасности.")
+        raise SystemExit("ERROR: Это не Станция Мини 1 (YNDX-0004). Установка остановлена для безопасности.")
 
-    print("1/6 Проверка модели и свободного места (Яндекс Станция Мини 1, root OK)...")
+    print("1/6 Проверка модели и свободного места (Станция Мини 1, root OK)...")
     # Check free space on /data (need >= 45 MiB for clean install, or existing install being upgraded)
     df_out = client.shell("df -k /data | tail -n 1").strip().split()
     if len(df_out) >= 4 and df_out[3].isdigit():
