@@ -196,6 +196,7 @@ body {
   grid-template-columns: 1fr;
   gap: 20px;
 }
+.grid-mid { margin-top: 20px; }
 .grid-bottom { margin-top: 20px; }
 @media (min-width: 760px) {
   .grid-top, .grid-bottom { grid-template-columns: 1fr 1fr; }
@@ -375,6 +376,52 @@ select {
   transform: translateY(-50%);
   pointer-events: none;
   color: var(--muted);
+}
+
+/* VPN card */
+.vpn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.vpn-input {
+  flex: 1 1 260px;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+.vpn-btn-on {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.vpn-btn-on:hover:not(:disabled) { background: var(--cta-hover); }
+.vpn-meta {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.vpn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* Volume card */
@@ -652,6 +699,33 @@ html[data-theme="dark"] .btn-ring { background: var(--btn-sec); }
         <span class="chip">Громкость 30%</span>
         <span class="chip">Потише / погромче</span>
         <span class="chip">Переключи на чат</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid-mid">
+    <!-- Built-in VPN -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title sm">VPN для ChatGPT</h2>
+          <p class="card-sub">Опционально, если нет VPN на роутере — поддерживает VLESS, Hysteria2, Trojan, SS, SOCKS5 и подписки https://</p>
+        </div>
+        <span id="badgeVpn" class="badge">Выключен</span>
+      </div>
+      <div class="vpn-row">
+        <input id="vpnLink" class="vpn-input" type="text" autocomplete="off" spellcheck="false"
+               placeholder="Вставьте vless://, hy2://, trojan://, ss:// или ссылку-подписку https://…"
+               aria-label="VPN-ссылка"
+               onkeydown="if(event.key==='Enter')saveVPN()">
+        <button id="btnVpnSave" class="vpn-btn-on" type="button" onclick="saveVPN()">Сохранить и включить</button>
+      </div>
+      <div class="vpn-meta">
+        <span id="vpnInfo">VPN не настроен — колонка выходит в сеть напрямую (или через роутер).</span>
+        <div class="vpn-actions">
+          <button id="btnVpnTest" class="btn-refresh" type="button" onclick="testVPN()">Проверить ChatGPT</button>
+          <button id="btnVpnOff" class="btn-refresh" type="button" style="display:none;background:var(--err-bg);color:var(--err-fg)" onclick="disableVPN()">Выключить VPN</button>
+        </div>
       </div>
     </section>
   </div>
@@ -945,7 +1019,92 @@ async function loadStatus(userTriggered = false) {
   document.getElementById('swStop').checked = lastConfirmed.stop_enabled;
   document.getElementById('swSounds').checked = lastConfirmed.sounds_enabled;
   document.getElementById('swGreet').checked = lastConfirmed.greetings_enabled;
+  if (s.vpn) renderVPN(s.vpn);
   if (!callInFlight) setCallButtonsDisabled(false);
+}
+
+function renderVPN(v) {
+  const info = document.getElementById('vpnInfo');
+  const offBtn = document.getElementById('btnVpnOff');
+  if (v.enabled && v.running) {
+    setBadge('badgeVpn', 'ok', 'Активен');
+    const lbl = v.label ? ` (${v.label})` : '';
+    info.textContent = `${v.protocol || 'VPN'} · ${v.host || '—'}${lbl}`;
+    offBtn.style.display = '';
+  } else if (v.enabled && !v.running) {
+    setBadge('badgeVpn', 'warn', 'Запуск…');
+    info.textContent = `Включён (${v.protocol || 'VPN'} · ${v.host || '—'}), запускается…`;
+    offBtn.style.display = '';
+  } else {
+    setBadge('badgeVpn', '', 'Выключен');
+    info.textContent = v.host
+      ? `Сохранён ${v.protocol || 'VPN'} (${v.host}), сейчас выключен.`
+      : 'VPN не настроен — колонка выходит в сеть напрямую (или через роутер).';
+    offBtn.style.display = 'none';
+  }
+}
+
+async function saveVPN() {
+  const inp = document.getElementById('vpnLink');
+  const btn = document.getElementById('btnVpnSave');
+  const link = inp.value.trim();
+  if (!link) { toast('Вставьте ссылку vless://, hy2://, ss:// или https://'); return; }
+  btn.disabled = true;
+  btn.textContent = 'Подключаю…';
+  try {
+    const res = await api('/api/vpn/save', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ link })
+    }, 90000);
+    inp.value = '';
+    if (res.vpn) renderVPN(res.vpn);
+    if (res.reachable) {
+      toast(`VPN включён! ChatGPT доступен (${res.latency_ms} мс${res.loc ? ', ' + res.loc : ''})`);
+    } else {
+      toast('VPN включён, но ChatGPT не ответил: ' + (res.loc || 'проверьте ключ'));
+    }
+    setTimeout(() => loadStatus(false), 800);
+  } catch (e) {
+    toast('VPN: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Сохранить и включить';
+  }
+}
+
+async function disableVPN() {
+  const btn = document.getElementById('btnVpnOff');
+  btn.disabled = true;
+  try {
+    const res = await api('/api/vpn/disable', { method: 'POST' }, 80000);
+    if (res.vpn) renderVPN(res.vpn);
+    toast('VPN выключен');
+    setTimeout(() => loadStatus(false), 800);
+  } catch (e) {
+    toast('Ошибка: ' + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function testVPN() {
+  const btn = document.getElementById('btnVpnTest');
+  btn.disabled = true;
+  btn.textContent = 'Проверяю…';
+  try {
+    const res = await api('/api/vpn/test', { method: 'POST' }, 15000);
+    if (res.ok) {
+      toast(`ChatGPT доступен (${res.latency_ms} мс${res.loc ? ', ' + res.loc : ''})`);
+    } else {
+      toast('ChatGPT недоступен: ' + (res.loc || 'нужен VPN'));
+    }
+  } catch (e) {
+    toast('Ошибка проверки: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Проверить ChatGPT';
+  }
 }
 
 async function triggerCall(target) {

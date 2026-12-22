@@ -70,6 +70,13 @@ launch_client() {
             export ALICE_MUTE_GPIO_FILE="$RUNTIME/mute-gpio"
             export LD_PRELOAD="${LD_PRELOAD:+$LD_PRELOAD }$BASE/mute_gpio.so"
         fi
+        # Route alisa-standalone through built-in sing-box VPN when enabled in web panel
+        if [ "$(cat /data/opt/station-vpn/enabled 2>/dev/null || echo 0)" = "1" ] && \
+           [ -r /data/opt/station-vpn/mark.so ] && [ -x /data/opt/station-vpn/vpn.sh ]; then
+            /data/opt/station-vpn/vpn.sh start >/dev/null 2>&1 || true
+            export ALISA_PROXY_URL="${ALISA_PROXY_URL:-socks5h://127.0.0.1:18081}"
+            export LD_PRELOAD="${LD_PRELOAD:+$LD_PRELOAD }/data/opt/station-vpn/mark.so"
+        fi
         exec "$BASE/bin/alisa-standalone" serve "$BASE/state"
     ) &
     task_child_pid=$!

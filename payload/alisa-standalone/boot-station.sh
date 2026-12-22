@@ -55,6 +55,11 @@ if [ -x /data/opt/dot-wake/ensure-runtime.sh ]; then
     /data/opt/dot-wake/ensure-runtime.sh >/dev/null 2>&1 && log "sherpa-rt ready" || log "WARN: sherpa-rt unpack failed"
 fi
 
+# 3b. Start built-in VPN if enabled in web panel
+if [ "$(cat /data/opt/station-vpn/enabled 2>/dev/null || echo 0)" = "1" ] && [ -x /data/opt/station-vpn/vpn.sh ]; then
+    /data/opt/station-vpn/vpn.sh start >/dev/null 2>&1 && log "station-vpn started" || log "WARN: station-vpn start failed"
+fi
+
 # 4. Start alisa-standalone with bounded retries (never abort wake on transient failure)
 standalone_ok=0
 for delay in 0 3 6 10; do

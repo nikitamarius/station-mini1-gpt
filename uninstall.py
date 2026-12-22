@@ -20,9 +20,10 @@ def main() -> None:
         "/data/opt/dot-wake/service.sh stop 2>/dev/null || true; "
         "/etc/init.d/S97station-panel stop 2>/dev/null || true; "
         "/data/opt/alisa-standalone/run.sh stop 2>/dev/null || true; "
+        "/data/opt/station-vpn/vpn.sh stop 2>/dev/null || true; "
         "rm -f /etc/init.d/S97station-panel /etc/init.d/S99z-gpt-voice; "
-        "rm -rf /data/opt/alisa-standalone /data/opt/dot-wake /data/opt/dot-connect-stop /data/opt/station-panel "
-        "/tmp/alisa-standalone /tmp/sherpa-rt /tmp/dot-wake-rt; "
+        "rm -rf /data/opt/alisa-standalone /data/opt/dot-wake /data/opt/dot-connect-stop /data/opt/station-panel /data/opt/station-vpn "
+        "/tmp/alisa-standalone /tmp/sherpa-rt /tmp/dot-wake-rt /tmp/sing-box /tmp/station-vpn.*; "
         "/system/vendor/quasar/q restart"
     )
     print("Готово! Штатная Алиса восстановлена. (ADB root при желании снимается через Station Mini Root → Восстановить бэкап.)")

@@ -409,6 +409,7 @@ func handleStatus(w http.ResponseWriter, r *http.Request) {
 		"sounds_enabled":    readBoolFlag(soundsF, true),
 		"greetings_enabled": readBoolFlag(greetingsF, true),
 		"tts_lease_age_ms":  leaseAge,
+		"vpn":               readVPNStatus(),
 	})
 }
 
@@ -1168,6 +1169,9 @@ func main() {
 	mux.HandleFunc("/api/wake", handleWake)
 	mux.HandleFunc("/api/stop-detector", handleStopDetector)
 	mux.HandleFunc("/api/volume", handleVolume)
+	mux.HandleFunc("/api/vpn/save", handleVPNSave)
+	mux.HandleFunc("/api/vpn/disable", handleVPNDisable)
+	mux.HandleFunc("/api/vpn/test", handleVPNTest)
 	mux.HandleFunc("/api/led-test", handleLedTest)
 	mux.HandleFunc("/api/reboot", handleReboot)
 

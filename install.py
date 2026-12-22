@@ -207,14 +207,14 @@ def main() -> None:
         avail_kb = int(df_out[3])
         used_opt_kb = 0
         du_out = client.shell(
-            "du -sk /data/opt/alisa-standalone /data/opt/dot-wake /data/opt/dot-connect-stop /data/opt/station-panel 2>/dev/null | awk '{s+=$1} END{print s+0}'"
+            "du -sk /data/opt/alisa-standalone /data/opt/dot-wake /data/opt/dot-connect-stop /data/opt/station-panel /data/opt/station-vpn 2>/dev/null | awk '{s+=$1} END{print s+0}'"
         ).strip()
         if du_out.isdigit():
             used_opt_kb = int(du_out)
         effective_kb = avail_kb + used_opt_kb
-        if effective_kb < 45000:
+        if effective_kb < 52000:
             raise SystemExit(
-                f"ERROR: Недостаточно свободного места на /data: доступно {effective_kb // 1024} МБ, нужно минимум 45 МБ.\n"
+                f"ERROR: Недостаточно свободного места на /data: доступно {effective_kb // 1024} МБ, нужно минимум 52 МБ.\n"
                 "Освободите место в /data (например, удалите лишние плагины Homebrew) и повторите установку."
             )
 
@@ -226,11 +226,12 @@ def main() -> None:
     print("2/6 Подготовка директорий и остановка прежних сервисов (если есть)...")
     client.shell(
         "mkdir -p /data/opt/alisa-standalone/bin /data/opt/alisa-standalone/state /data/opt/alisa-standalone/sounds "
-        "/data/opt/dot-wake/ru /data/opt/dot-connect-stop /data/opt/station-panel; "
-        "chmod 700 /data/opt/alisa-standalone/state; "
+        "/data/opt/dot-wake/ru /data/opt/dot-connect-stop /data/opt/station-panel /data/opt/station-vpn; "
+        "chmod 700 /data/opt/alisa-standalone/state /data/opt/station-vpn; "
         "/data/opt/dot-wake/service.sh stop 2>/dev/null || true; "
         "/etc/init.d/S97station-panel stop 2>/dev/null || true; "
-        "/data/opt/alisa-standalone/run.sh stop 2>/dev/null || true"
+        "/data/opt/alisa-standalone/run.sh stop 2>/dev/null || true; "
+        "/data/opt/station-vpn/vpn.sh stop 2>/dev/null || true"
     )
 
     print("3/6 Загрузка компонентов и проверка SHA-256...")
@@ -257,6 +258,9 @@ def main() -> None:
         (PAYLOAD / "dot-wake/runtime.tar.gz", "/data/opt/dot-wake/runtime.tar.gz", "0644"),
         (PAYLOAD / "dot-connect-stop/dot-stop-detector", "/data/opt/dot-connect-stop/dot-stop-detector", "0755"),
         (PAYLOAD / "station-panel/station-panel", "/data/opt/station-panel/station-panel", "0755"),
+        (PAYLOAD / "station-vpn/sing-box.gz", "/data/opt/station-vpn/sing-box.gz", "0644"),
+        (PAYLOAD / "station-vpn/mark.so", "/data/opt/station-vpn/mark.so", "0755"),
+        (PAYLOAD / "station-vpn/vpn.sh", "/data/opt/station-vpn/vpn.sh", "0755"),
         (PAYLOAD / "init/S97station-panel", "/etc/init.d/S97station-panel", "0755"),
         (PAYLOAD / "init/S99z-gpt-voice", "/etc/init.d/S99z-gpt-voice", "0755"),
     ]
